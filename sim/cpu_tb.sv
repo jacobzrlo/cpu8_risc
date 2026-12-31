@@ -17,20 +17,33 @@ module cpu_tb;
         @(posedge clk); #1;
         reset = 0;
 
+        //slot 0
         if (dut.pc !== 8'd0 || dut.instr !== 16'b0101_001_000_000101) begin
             $display("FAIL: slot 0: pc = %0d, instr = %b", dut.pc, dut.instr);
             errors++;
         end
 
+        if (dut.opcode !== 4'b0101 || dut.rd !== 3'b001 || dut.rs !== 3'b000 || dut.imm !== 6'b000101) begin
+            $display("FAIL: slot 0 fields: opcode = %b, rd = %b, rs = %b, imm = %b", dut.opcode, dut.rd, dut.rs, dut.imm);
+            errors++;
+        end
+
+        //slot 1
         @(posedge clk); #1;
         if (dut.pc !== 8'd1 || dut.instr !== 16'b0101_010_000_000111) begin
             $display("FAIL: slot 1: pc = %0d, instr = %b", dut.pc, dut.instr);
             errors++;
         end
 
+        //slot 2 0000_011_001_010_000
         @(posedge clk); #1;
         if (dut.pc !== 8'd2 || dut.instr !== 16'b0000_011_001_010_000) begin
             $display("FAIL: slot 2: pc = %0d, instr = %b", dut.pc, dut.instr);
+            errors++;
+        end
+
+        if (dut.opcode !== 4'b0000 || dut.rd !== 3'b011 || dut.rs !== 3'b001 || dut.rt !== 3'b010) begin
+            $display("FAIL: slot 2 fields: opcode = %b, rd = %b, rs = %b, rt = %b", dut.opcode, dut.rd, dut.rs, dut.rt);
             errors++;
         end
 
