@@ -28,10 +28,25 @@ module cpu_tb;
             errors++;
         end
 
+        if (dut.alu_result !== 8'd5) begin
+            $display("FAIL: slot 0 result: result = %0d", dut.alu_result);
+            errors++;
+        end
+
         //slot 1
         @(posedge clk); #1;
         if (dut.pc !== 8'd1 || dut.instr !== 16'b0101_010_000_000111) begin
             $display("FAIL: slot 1: pc = %0d, instr = %b", dut.pc, dut.instr);
+            errors++;
+        end
+
+        if (dut.alu_result !== 8'd7) begin
+            $display("FAIL: slot 1 result: result = %0d", dut.alu_result);
+            errors++;
+        end
+
+        if (dut.u_regfile.reg_file[1] !== 8'd5) begin
+            $display("FAIL: slot 1 regfile result: regfile result: %0d", dut.u_regfile.reg_file[1]);
             errors++;
         end
 
@@ -47,6 +62,10 @@ module cpu_tb;
             errors++;
         end
 
+        if (dut.u_regfile.reg_file[2] !== 8'd7) begin
+            $display("FAIL: slot 2 regfile result: regfile result: %0d", dut.u_regfile.reg_file[2]);
+            errors++;
+        end
         $display("Done, errors = %0d", errors);
         $finish;
     end
