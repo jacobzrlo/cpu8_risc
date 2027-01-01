@@ -108,10 +108,17 @@ module cpu_tb;
             errors++;
         end
 
-        //instruction 9 1000_000_000_111111
+        //instruction 9 1001_0000_00001100
         @(posedge clk); #1;
-        if (dut.pc !== 8'd9) begin
+        if (dut.pc !== 8'd12) begin
             $display("FAIL: after instruction 9: pc = %0d", dut.pc);
+            errors++;
+        end
+
+        //instruction 12 1000_000_000_111111
+        @(posedge clk); #1;
+        if (dut.pc !== 8'd12) begin
+            $display("FAIL: after instruction 12: pc = %0d", dut.pc);
             errors++;
         end
 
