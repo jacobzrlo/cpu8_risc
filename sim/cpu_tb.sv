@@ -50,7 +50,7 @@ module cpu_tb;
             errors++;
         end
 
-        //slot 2 0000_011_001_010_000
+        //slot 2 
         @(posedge clk); #1;
         if (dut.pc !== 8'd2 || dut.instr !== 16'b0000_011_001_010_000) begin
             $display("FAIL: slot 2: pc = %0d, instr = %b", dut.pc, dut.instr);
@@ -66,6 +66,13 @@ module cpu_tb;
             $display("FAIL: slot 2 regfile result: regfile result: %0d", dut.u_regfile.reg_file[2]);
             errors++;
         end
+
+        @(posedge clk); #1;
+        if (dut.u_regfile.reg_file[3] !== 8'd12) begin
+            $display("FAIL: slot 3 regfile result: regfile result: %0d", dut.u_regfile.reg_file[3]);
+            errors++;
+        end
+        
         $display("Done, errors = %0d", errors);
         $finish;
     end
