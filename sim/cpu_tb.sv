@@ -67,12 +67,20 @@ module cpu_tb;
             errors++;
         end
 
+        //slot 3
         @(posedge clk); #1;
         if (dut.u_regfile.reg_file[3] !== 8'd12) begin
             $display("FAIL: slot 3 regfile result: regfile result: %0d", dut.u_regfile.reg_file[3]);
             errors++;
         end
-        
+
+        //slot 4
+        @(posedge clk); #1;
+        if (dut.u_data_mem.data_mem_array[4] !== 8'd12) begin
+            $display("FAIL: slot 4 data_mem result: data_mem result: %0d", dut.u_data_mem.data_mem_array[4]);
+            errors++;
+        end
+
         $display("Done, errors = %0d", errors);
         $finish;
     end
