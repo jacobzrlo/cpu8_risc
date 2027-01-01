@@ -115,10 +115,19 @@ module cpu_tb;
             errors++;
         end
 
-        //instruction 12 1000_000_000_111111
+        //instruction 12 0101_001_001_000001
+        enable = 0;
+        repeat (3) @(posedge clk); #1;
+        if (dut.pc !== 8'd12 || dut.u_regfile.reg_file[1] !== 8'd5) begin
+            $display("FAIL: after instruction 12: pc = %0d, R1 = %0d", dut.pc, dut.u_regfile.reg_file[1]);
+            errors++;
+        end
+
+        //instruction 13 1000_000_000_111111
+        enable = 1;
         @(posedge clk); #1;
-        if (dut.pc !== 8'd12) begin
-            $display("FAIL: after instruction 12: pc = %0d", dut.pc);
+        if (dut.pc !== 8'd13 || dut.u_regfile.reg_file[1] !== 8'd6) begin
+            $display("FAIL: after instruction 13: pc = %0d, R1 = %0d", dut.pc, dut.u_regfile.reg_file[1]);
             errors++;
         end
 

@@ -11,10 +11,10 @@ module cpu (
 
     pc        u_pc        (.clk(clk), .reset(reset), .enable(enable), .pc(pc), .pc_next(pc_next));
     instr_mem u_instr_mem (.instr(instr), .addr(pc));
-    regfile   u_regfile   (.clk(clk), .read_addr1(rs), .read_data1(read_data1), .reg_write(reg_write), .write_addr(rd), .write_data(reg_write_data), .read_addr2(read_addr2), .read_data2(read_data2));
+    regfile   u_regfile   (.clk(clk), .read_addr1(rs), .read_data1(read_data1), .reg_write(reg_write && enable), .write_addr(rd), .write_data(reg_write_data), .read_addr2(read_addr2), .read_data2(read_data2));
     control   u_control   (.opcode(opcode), .alu_op(alu_op), .reg_write(reg_write), .alu_src(alu_src), .reg2_src(reg2_src), .mem_write(mem_write), .mem_to_reg(mem_to_reg), .branch(branch), .jump(jump));
     alu       u_alu       (.a(read_data1), .b(alu_b), .alu_op(alu_op), .result(alu_result), .zero(zero));
-    data_mem  u_data_mem  (.clk(clk), .mem_write(mem_write), .addr(alu_result), .write_data(read_data2), .read_data(mem_read_data));
+    data_mem  u_data_mem  (.clk(clk), .mem_write(mem_write && enable), .addr(alu_result), .write_data(read_data2), .read_data(mem_read_data));
 
     assign pc_next        = jump ? jump_addr : ((zero && branch) ? pc + 8'd1 + imm_ext : pc + 8'd1);
     assign opcode         = instr[15:12];
