@@ -1,5 +1,6 @@
 module cpu #(parameter PROGRAM = "programs/add.mem") (
-    input logic clk, reset, enable
+    input  logic       clk, reset, enable,
+    output logic [7:0] display
 );
 
     logic [7:0]  pc, pc_next, read_data1, imm_ext, alu_result, read_data2, alu_b, mem_read_data, reg_write_data, jump_addr;
@@ -28,4 +29,11 @@ module cpu #(parameter PROGRAM = "programs/add.mem") (
     assign read_addr2     = reg2_src ? rd : rt;
     assign reg_write_data = mem_to_reg ? mem_read_data : alu_result;
     assign jump_addr      = instr[7:0];
+
+    always_ff @(posedge clk) begin
+        if (reset)
+            display <= 8'd0;
+        else if (mem_write && enable && alu_result == 8'd255)
+            display <= read_data2;
+    end
 endmodule

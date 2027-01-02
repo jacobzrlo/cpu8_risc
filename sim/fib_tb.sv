@@ -1,12 +1,13 @@
 `timescale 1ns/1ps
 
 module fib_tb;
-    logic clk = 0;
-    logic reset, enable;
+    logic       clk = 0;
+    logic       reset, enable;
+    logic [7:0] display;
 
     int errors = 0;
     
-    cpu #(.PROGRAM("programs/fib.mem")) dut (.clk(clk), .reset(reset), .enable(enable));
+    cpu #(.PROGRAM("programs/fib.mem")) dut (.clk(clk), .reset(reset), .enable(enable), .display(display));
 
     always #5 clk = ~clk;
 
@@ -16,11 +17,11 @@ module fib_tb;
 
         reset = 0;
 
-        repeat (75) @(posedge clk);
+        repeat (85) @(posedge clk);
         #1;
 
-        if (dut.pc !== 8'd9 || dut.u_regfile.reg_file[2] !== 8'd233) begin
-            $display("FAIL: after last instruction, pc = %0d, R2 = %0d", dut.pc, dut.u_regfile.reg_file[2]);
+        if (dut.pc !== 8'd10 || display !== 8'd233) begin
+            $display("FAIL: after last instruction, pc = %0d, display = %0d", dut.pc, display);
             errors++;
         end
 
