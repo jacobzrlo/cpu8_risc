@@ -1,4 +1,4 @@
-module cpu (
+module cpu #(parameter PROGRAM = "programs/add.mem") (
     input logic clk, reset, enable
 );
 
@@ -10,7 +10,8 @@ module cpu (
     logic        reg_write, alu_src, reg2_src, mem_write, mem_to_reg, zero, branch, jump;
 
     pc        u_pc        (.clk(clk), .reset(reset), .enable(enable), .pc(pc), .pc_next(pc_next));
-    instr_mem u_instr_mem (.instr(instr), .addr(pc));
+    instr_mem #(.PROGRAM(PROGRAM))
+              u_instr_mem (.instr(instr), .addr(pc));
     regfile   u_regfile   (.clk(clk), .read_addr1(rs), .read_data1(read_data1), .reg_write(reg_write && enable), .write_addr(rd), .write_data(reg_write_data), .read_addr2(read_addr2), .read_data2(read_data2));
     control   u_control   (.opcode(opcode), .alu_op(alu_op), .reg_write(reg_write), .alu_src(alu_src), .reg2_src(reg2_src), .mem_write(mem_write), .mem_to_reg(mem_to_reg), .branch(branch), .jump(jump));
     alu       u_alu       (.a(read_data1), .b(alu_b), .alu_op(alu_op), .result(alu_result), .zero(zero));
